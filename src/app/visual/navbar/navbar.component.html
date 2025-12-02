@@ -1,38 +1,73 @@
 <nav class="navbar navbar-expand-md bg-dark sticky-top border-bottom">
   <div class="container">
 
-    <!--comienza inicio-->
-<div class="loguito">
-  <a [routerLink]="['/inicio']" ><img src="/assets/logo/hp.webp"></a>
-</div>
+    <!-- LOGO -->
+    <div class="loguito">
+      <a routerLink="inicio">
+        <img src="/assets/logo/logo.PNG">
+      </a>
+    </div>
 
+    <!-- BOTÓN HAMBURGUESA -->
+    <button class="navbar-toggler" type="button" 
+      data-bs-toggle="offcanvas" data-bs-target="#offcanvas" aria-controls="offcanvas">
 
-<!--termina inicio-->
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    
+    <!-- OFFCANVAS -->
     <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvas" aria-labelledby="offcanvasLabel">
       <div class="offcanvas-body">
         <ul class="navbar-nav flex-grow-1 justify-content-end">
-          
-          <li class="nav-item"><a class="nav-link" href="/producto"><i class="fa-solid fa-basket-shopping"></i></a></li>
-          <li class=nav-item><a class="nav-link" [routerLink]="['/contacto']"><i class="fa-solid fa-phone"></i></a></li>
 
-
-          <li class="nav-item"><a class="nav-link" [routerLink]="['/favorito']" aria-label="Cart">
-              <i class="fa-regular fa-bookmark"></i>
-            </a></li>
-
-            <li class="nav-item">
-            <a class="carrito" [routerLink]="['/carrito']" aria-label="Aperture">
-             <i class="fa fa-shopping-cart"></i>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="producto" (click)="closeMenu()">
+              <i class="fa-solid fa-basket-shopping"></i>
             </a>
           </li>
+
           <li class="nav-item">
-          <a class="nav-link"  [routerLink]="['/iniciar']"><i class="fa-solid fa-user"></i></a>
-         </li>
+            <a class="nav-link" routerLink="contacto" (click)="closeMenu()">
+              <i class="fa-solid fa-phone"></i>
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" routerLink="favorito" (click)="closeMenu()">
+              <i class="fa-regular fa-bookmark"></i>
+            </a>
+          </li>
+
+          <li class="nav-item">
+            <a class="carrito" routerLink="carrito" (click)="closeMenu()">
+              <i class="fa fa-shopping-cart"></i>
+            </a>
+          </li>
+
+          <li class="nav-item user-menu" (click)="toggleUserMenu()">
+            <a class="nav-link">
+              <i class="fa-solid fa-user"></i>
+            </a>
+
+            <ul class="dropdown-user" [class.open]="menuOpen">
+              <li><a href="#" routerLink="/inicio-s" (click)="closeMenu()">Iniciar sesión</a></li>
+              <li><a routerLink="registro" (click)="closeMenu()">Registrarse</a></li>
+              <hr>
+              <li><a routerLink="perfil" (click)="closeMenu()">Mi cuenta</a></li>
+            </ul>
+          </li>
+
         </ul>
       </div>
     </div>
+
   </div>
 
-  <label for="toggle" id="label_toggle"><a class="nav-link"><i class="fa-solid fa-moon"></i></a></label>
+  <!-- DARK MODE -->
+  <label for="toggle" id="label_toggle">
+    <a class="nav-link"><i class="fa-solid fa-moon"></i></a>
+  </label>
+
   <input type="checkbox" id="toggle" (click)="cambiarFondo()">
 </nav>

@@ -1,35 +1,39 @@
 import { Routes } from '@angular/router';
-import { inicioComponent } from './pagina/inicio/inicio.component';
-import { ProductosComponent } from './pagina/productos/productos.component';
-import { ContactoComponent } from './pagina/contacto/contacto.component';
-import { CarritoComponent } from './pagina/carrito/carrito.component';
-import { FavoritosComponent } from './pagina/favorito/favorito.component';
-import { PromosComponent } from './pagina/promos/promos.component';
+import { InicioComponent } from './navegador/inicio/inicio.component';
+import { ProductosComponent } from './navegador/productos/productos.component';
+import { ContactoComponent } from './navegador/contacto/contacto.component';
+import { CarritoComponent } from './navegador/carrito/carrito.component';
+import { FavoritosComponent } from './navegador/favorito/favorito.component';
+import { PerfilComponent } from './menu/perfil/perfil.component';
 import { QuienessomosComponent } from './pagina/quienessomos/quienessomos.component';
 import { ComprasComponent } from './pagina/compras/compras.component';
-import { RegistrarComponent } from './visual/registrar/registrar.component';
-import { IniciarComponent } from './visual/iniciar/iniciar.component';
+import { DetalleComponent } from './pagina/detalle/detalle.component';
+import { InicioSesionComponent } from './menu/inicio-s/inicio-s.component';
+import { RegistroComponent } from './menu/registro/registro.component';
 
 export const routes: Routes = [
-    {path:'', redirectTo:'/inicio', pathMatch: 'full'},
+    { path: '', redirectTo: 'inicio', pathMatch: 'full' },
 
-    {path:'inicio',component:inicioComponent},
+    { path: 'perfil', component: PerfilComponent },
 
-    {path:'contacto',component:ContactoComponent},
-    
-    {path:'producto',component:ProductosComponent},
+    { path: 'inicio', component: InicioComponent },
 
-    {path:'carrito',component:CarritoComponent},
+    { path: 'contacto', component: ContactoComponent },
 
-    {path:'favorito',component:FavoritosComponent},
+    { path: 'producto', component: ProductosComponent },
 
-    {path:'promos',component:PromosComponent},
+    { path: 'carrito', component: CarritoComponent },
 
-    {path:'quienessomos',component:QuienessomosComponent},
+    { path: 'favorito', component: FavoritosComponent },
 
-    {path:'compras',component:ComprasComponent},
+    { path: 'quienessomos', component: QuienessomosComponent },
 
-    {path: 'registrar', component:RegistrarComponent},
+    { path: 'compra', component: ComprasComponent },
 
-    {path:'iniciar', component:IniciarComponent}
+    { path: 'inicio-s', component:InicioSesionComponent},
+
+    {path: 'registro', component:RegistroComponent},
+   
+    { path: 'detalle/:id',component: DetalleComponent}
+
 ];

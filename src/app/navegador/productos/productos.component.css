@@ -1,0 +1,188 @@
+/* ============================
+   🎨 ESTILO GENERAL
+============================ */
+h2 {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 28px;
+  font-weight: bold;
+  color: #333;
+}
+
+/* ============================
+   📌 CONTROLES (buscador, filtros)
+============================ */
+input[type="text"],
+select {
+  padding: 10px 15px;
+  margin: 10px 5px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  transition: 0.3s ease;
+  font-size: 15px;
+}
+
+input[type="text"]:focus,
+select:focus {
+  border-color: #a5d68e;
+  outline: none;
+  box-shadow: 0 0 5px rgba(130, 203, 92, 0.5);
+}
+
+/* ============================
+   🟩 GRID DE PRODUCTOS
+============================ */
+.lista-productos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+  padding: 20px;
+  justify-items: center;
+}
+
+/* ============================
+   🟦 TARJETAS DE PRODUCTO
+============================ */
+.tarjeta {
+  width: 260px;
+  background: #fff;
+  border-radius: 16px;
+  padding: 15px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.tarjeta:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+}
+
+/* ============================
+   ⭐ FAVORITOS
+============================ */
+.favorito {
+  display: flex;
+  justify-content: end;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+.favorito .check {
+  display: none;
+}
+
+.favorito .estrella {
+  width: 28px;
+  height: 28px;
+  fill: #bbb;
+  stroke: #999;
+  stroke-width: 1;
+  transition: 0.3s ease;
+}
+
+.favorito .estrella:hover {
+  transform: scale(1.1);
+  fill: #ffd966;
+}
+
+/* Cuándo está activada */
+.favorito .check:checked + .estrella {
+  fill: gold;
+  filter: drop-shadow(0 0 6px rgba(255, 217, 0, 0.6));
+}
+
+/* ============================
+   🖼 IMAGEN
+============================ */
+.tarjeta img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  transition: 0.3s ease;
+}
+
+.tarjeta:hover img {
+  transform: scale(1.05);
+}
+
+/* ============================
+   📄 TEXTOS
+============================ */
+.tarjeta h3 {
+  font-size: 18px;
+  margin: 5px 0 10px;
+  color: #222;
+}
+
+.tarjeta p {
+  margin: 4px 0;
+  font-size: 14px;
+  color: #555;
+}
+
+.precio {
+  font-size: 22px;
+  font-weight: bold;
+  color: #2e7d32;
+  margin: 10px 0;
+}
+
+/* ============================
+   🛒 BOTÓN AGREGAR
+============================ */
+.btn-agregar {
+  width: 100%;
+  padding: 10px 0;
+  background: #a5d68e;
+  border: none;
+  font-weight: 600;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.25s ease;
+  margin-bottom: 10px;
+  font-size: 15px;
+}
+
+.btn-agregar:hover {
+  background: #82cb5c;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+/* ============================
+   🔍 BOTÓN VER DETALLE
+============================ */
+.btn-detalle {
+  display: block;
+  width: 100%;
+  padding: 9px 0;
+  border-radius: 10px;
+  background: #f1dfa3;
+  font-weight: 600;
+  text-decoration: none;
+  color: #333;
+  transition: 0.25s ease;
+}
+
+.btn-detalle:hover {
+  background: #d1c27b;
+  transform: translateY(-2px);
+}
+
+/* ============================
+   📱 RESPONSIVE
+============================ */
+@media (max-width: 600px) {
+  .tarjeta {
+    width: 90%;
+  }
+
+  .lista-productos {
+    gap: 20px;
+  }
+}

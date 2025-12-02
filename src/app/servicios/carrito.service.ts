@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, Inject, PLATFORM_ID } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 import { Producto } from '../model/producto.model';
 
@@ -6,59 +6,131 @@ import { Producto } from '../model/producto.model';
   providedIn: 'root'
 })
 export class CarritoService {
-  private carritoSubject = new BehaviorSubject<{ producto: Producto; cantidad: number }[]>([])
 
+  // ================================================
+  // 📦 PRODUCTOS LOCALES (tu parte original)
+  // ================================================
+  private productos: Producto[] = [
+    {
+      id: 1,
+      nombre: 'Impresora HP Deskjet',
+      descripcion: 'Impresora económica de buena calidad.',
+      precio: 999,
+      imagen: 'assets/img/hp.jpg',
+      disponibilidad: true,
+      categoria: 'impresoras',
+      marca: 'HP'
+    },
+    {
+      id: 2,
+      nombre: 'Impresora Epson EcoTank',
+      descripcion: 'Muy buen rendimiento de tinta.',
+      precio: 1200,
+      imagen: 'assets/img/epson.jpg',
+      disponibilidad: true,
+      categoria: 'impresoras',
+      marca: 'Epson'
+    }
+  ];
+  eliminarDelCarrito: any;
+
+  getProductos(): Producto[] {
+    return this.productos;
+  }
+
+  getProductoById(id: number): Producto | undefined {
+    return this.productos.find(p => p.id === id);
+  }
+
+  // ================================================
+  // 🛒 CARRITO CON OBSERVABLE (profesional)
+  // ================================================
+  private carritoSubject = new BehaviorSubject<{ producto: Producto; cantidad: number }[]>([]);
   carrito$ = this.carritoSubject.asObservable();
 
-  agregarAlcarrito(producto: Producto){ /* función para agregar al carrito*/
-  
-    const productos = this.carritoSubject.getValue();
-    const encontrado = productos.find(p => p.producto.id === producto.id)/* busca el producto por su id*/
 
-    if (encontrado) { /*cuando encuentre la cantidad o producto le va a ir sumando la cantidad*/
+  constructor() { }
+
+
+  // ================================================
+  // ➕ AGREGAR AL CARRITO
+  // ================================================
+  agregarAlCarrito(producto: Producto) {
+
+    const carrito = this.carritoSubject.getValue();
+    const encontrado = carrito.find(p => p.producto.id === producto.id);
+
+    if (encontrado) {
       encontrado.cantidad++;
+      this.carritoSubject.next([...carrito]);
     } else {
-      this.carritoSubject.next([...productos, { producto, cantidad: 1 }]) //agregar al carrito
-   
-    };
-
-  }
-  eliminarDelCarrito(productoId: number) {/*función para eliminar del carrito*/
-    const productos = this.carritoSubject.getValue().filter(p => p.producto.id !== productoId)
-    this.carritoSubject.next(productos)
-
-  }
-  vaciarCarrito(){/*función para vaciar el carrito */
-    this.carritoSubject.next([])
-
-  }
-  //motodo para actualizar la cantidad de un producto en el carrito
-agregarCantidad(productoID:number, nuevaCantidad:number){
-  //recorremos el carrito y actualizamos la cantidad del producto con el ID dado
-  const productos= this.carritoSubject.getValue().map(item=>{
-    if(item.producto.id===productoID){
-      //retornamos una copia del producto con la nueva cantidad
-      return{... item,cantidad:nuevaCantidad}
+      this.carritoSubject.next([...carrito, { producto, cantidad: 1 }]);
     }
-    return item
-  })
-  //emitimos el nuevo estado del carrito
-  this.carritoSubject.next(productos);
-}
 
+    this.dispararAnimacionCarrito(); // 🔥 Animación suave
+  }
 
-//metodo para obtener los productos del carrito como un arreglo
-obtenerProductos():{producto:Producto;cantidad:number}[]{
+  // ================================================
+  // 🗑 ELIMINAR PRODUCTO
+  // ================================================
+  eliminarProducto(productoId: number) {
+    const carrito = this.carritoSubject
+      .getValue()
+      .filter(item => item.producto.id !== productoId);
+
+    this.carritoSubject.next(carrito);
+    this.dispararAnimacionCarrito(); // ✨ animación suave al eliminar
+  }
+
+  // ================================================
+  // 🧹 VACIAR CARRITO
+  // ================================================
+  vaciarCarrito() {
+    this.carritoSubject.next([]);
+    this.dispararAnimacionCarrito();
+  }
+
+  // ================================================
+  // 🔼 ACTUALIZAR CANTIDAD
+  // ================================================
+  actualizarCantidad(id: number, cantidad: number) {
+    const carrito = this.carritoSubject.getValue().map(item => {
+      if (item.producto.id === id) {
+        return { ...item, cantidad };
+      }
+      return item;
+    });
+
+    this.carritoSubject.next(carrito);
+  }
+
+  // ================================================
+  // 💰 TOTAL
+  // ================================================
+  obtenerTotal(): number {
+    return this.carritoSubject.getValue()
+      .reduce((t, item) => t + item.producto.precio * item.cantidad, 0);
+  }
+
+  // ======================================================
+// 📌 MÉTODOS NECESARIOS PARA QUE TU CÓDIGO NO DÉ ERRORES
+// ======================================================
+
+// 👉 devuelve los productos del carrito (los que se muestran en compras)
+obtenerProductos() {
   return this.carritoSubject.getValue();
 }
-//metodo para calcular el total a pagar (precio*cantidad de cada producto)
-obtenerTotal():number{
-  const productos=this.carritoSubject.getValue();
-  //usamos reduce para sumar los subtotales de cada producto
-  return productos.reduce((total,item)=>total + item.producto.precio*item.cantidad,0);
+// 👉 COMPATIBILIDAD: tu proyecto usa este nombre mal escrito
+agregarAlcarrito(producto: Producto) {
+  this.agregarAlCarrito(producto);
 }
 
 
-constructor() { }
+  // ================================================
+  // ✨ ANIMACIÓN SUAVE GLOBAL
+  // ================================================
+  dispararAnimacionCarrito() {
+    const event = new CustomEvent('carrito-animacion');
+    window.dispatchEvent(event);
+  }
 }
-

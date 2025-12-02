@@ -1,0 +1,31 @@
+<div class="filtros">
+
+  <input
+    type="text"
+    placeholder="Buscar..."
+    [(ngModel)]="searchText"
+    (input)="filtrar()"
+  />
+
+  <select [(ngModel)]="categoriaSeleccionada" (change)="filtrar()">
+    <option value="">Todas las categorías</option>
+    <option *ngFor="let c of categorias" [value]="c">{{ c }}</option>
+  </select>
+
+  <select [(ngModel)]="ordenSeleccionado" (change)="filtrar()">
+    <option value="">Ordenar por</option>
+    <option value="precio-asc">Precio: menor a mayor</option>
+    <option value="precio-desc">Precio: mayor a menor</option>
+  </select>
+
+</div>
+
+
+<div class="lista-productos">
+  <div class="producto" *ngFor="let p of productosFiltrados">
+    <img [src]="p.imagen" alt="Imagen producto" />
+    <h3>{{ p.nombre }}</h3>
+    <p>{{ p.descripcion }}</p>
+    <span class="precio">${{ p.precio }}</span>
+  </div>
+</div>

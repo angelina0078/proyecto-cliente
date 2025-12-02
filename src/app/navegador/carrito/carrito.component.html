@@ -1,0 +1,85 @@
+SHOPPING CART
+
+<!-- mensaje si está vacío -->
+<div *ngIf="productosEnCarrito.length === 0" class="alert alert-warning text-center">
+  No hay productos en el carrito.
+</div>
+
+<!-- animación de camioneta -->
+<div class="loader" *ngIf="productosEnCarrito.length > 0">
+  <div class="truckWrapper">
+    <div class="truckBody">
+      <!-- tu SVG completo (lo dejé igual) -->
+    </div>
+    <div class="truckTires">
+      <!-- tus ruedas -->
+    </div>
+    <div class="road"></div>
+    <svg class="lampPost">
+      <!-- tu lámpara -->
+    </svg>
+  </div>
+</div>
+
+<!-- tabla -->
+<div *ngIf="productosEnCarrito.length > 0">
+  <table class="table table-striped align-middle text-center">
+    <thead class="table-dark">
+      <tr>
+        <th>Imagen</th>
+        <th>Nombre</th>
+        <th>Descripción</th>
+        <th>Precio</th>
+        <th>Cantidad</th>
+        <th>Subtotal</th>
+        <th></th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let item of productosEnCarrito; let i = index">
+        <td>
+          <img 
+            [src]="item.producto.imagen" 
+            alt="{{item.producto.nombre}}" 
+            class="img-thumbnail" 
+            style="width: 60px;"
+          >
+        </td>
+
+        <td><strong>{{ item.producto.nombre }}</strong></td>
+        <td>{{ item.producto.descripcion }}</td>
+        <td>$ {{ item.producto.precio }}</td>
+
+        <td>
+          <button class="btn btn-sm btn-danger" (click)="quitarCantidad(i)">–</button>
+          {{ item.cantidad }}
+          <button class="btn btn-sm btn-success" (click)="agregarCantidad(i)">+</button>
+        </td>
+
+        <td>
+          $ {{ item.producto.precio * item.cantidad }}
+        </td>
+
+        <td>
+          <button class="btn btn-sm btn-outline-danger" (click)="eliminarProducto(item.producto.id)">
+            Eliminar
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- total -->
+  <div class="text-end mt-4">
+    <p>Subtotal: <strong>$ {{ calcularSubtotal() }}</strong></p>
+    <p>Envío: <strong>$ {{ envio }}</strong></p>
+    <p>Total: <strong>$ {{ calcularTotalConEnvio() }}</strong></p>
+
+    <button class="btn btn-outline-danger me-2" (click)="vaciarCarrito()">Vaciar carrito</button>
+
+    <button class="btn btn-primary" (click)="irAFormulario()">
+      Finalizar compra
+    </button>
+  </div>
+</div>

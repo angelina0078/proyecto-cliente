@@ -1,0 +1,63 @@
+/* CONTAINER CENTRING THE FORM */
+.contenedor {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 5%;
+  margin-bottom: 60px; /* ← espacio abajo */
+}
+
+/* CAJA DEL FORMULARIO */
+.form-container {
+  width: 380px;          /* ← ancho moderado */
+  padding: 25px 35px;
+  border-radius: 12px;
+  background: white;
+  box-shadow: 0 0 12px rgba(0,0,0,0.15);
+  font-family: "Lucida Sans", Verdana, sans-serif;
+}
+
+/* TÍTULO */
+.title {
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 24px;
+  font-weight: 800;
+}
+
+/* INPUTS Y TEXTAREA */
+.form-control {
+  width: 100%;
+  border-radius: 20px;
+  border: 1px solid #c0c0c0;
+  padding: 12px 15px;
+  margin-top: 10px;
+  outline: none;
+}
+
+.textarea {
+  height: 120px;
+  resize: none;
+}
+
+/* BOTÓN */
+.form-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 20px;
+  background-color: rgb(255, 149, 0);
+  color: black;
+  font-weight: bold;
+  cursor: pointer;
+  border: none;
+  margin-top: 20px;
+  box-shadow: rgba(0,0,0,0.24) 0px 3px 8px;
+}
+
+.form-btn:hover {
+  background-color: rgb(255, 238, 0);
+}
+
+.form-btn:active {
+  box-shadow: none;
+}
