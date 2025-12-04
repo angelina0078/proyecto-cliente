@@ -26,7 +26,28 @@ export class ProductService {
     })
     return headers
   }
+  eliminarProducto(id: number): Observable<any> {
+    // Usamos el método DELETE de HttpClient. 
+    // La URL debe incluir el ID del recurso a eliminar.
+    const url = `${this.apiUrl}/${id}`; 
+    return this.http.delete(url);
+  }
+  crearProducto(data: FormData): Observable<any> {
+    // Usamos el método POST de HttpClient para enviar los datos de creación.
+    // La URL es la base, ya que no estamos especificando un ID.
+    return this.http.post(this.apiUrl, data);
+  }
+  actualizarProducto(id: number, data: FormData): Observable<any> {
+    // Usamos el método PUT de HttpClient para enviar los datos de actualización
+    // y construimos la URL añadiendo el ID al final.
+    const url = `${this.apiUrl}/${id}`; 
+    return this.http.put(url, data);
+  }
 
+  obtenerProductos(): Observable<Producto[]> {
+    // Aquí es donde se hace la petición GET a la API
+    return this.http.get<Producto[]>(this.apiUrl);
+  }
   //Obtiene la lista completa de productos desde la API
   //Es una ruta publica y no requiere token 
   getProducts(): Observable<Producto[]> {

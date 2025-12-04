@@ -73,7 +73,7 @@ color: #ffffff;
 
   .loguito{
     justify-content: start;
-    margin: 0px 100px 0px 10px;
+    margin: 0px 20px 0px 10px;
   }
   
   .user-menu {
@@ -115,4 +115,48 @@ color: #ffffff;
   margin: 5px 0;
   border-color: #444;
 }
-  
+.search-container {
+  flex-grow: 1;        /* SE EXPANDE */
+  width: 100%;         /* obliga a ocupar más */
+  max-width: none;     /* sin límite */
+  position: relative;
+  margin-right: 40px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 10px 45px 10px 15px;
+  border-radius: 25px;
+  border: none;
+  outline: none;
+  background: white;
+  font-size: 15px;
+}
+
+.search-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #555;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .search-container {
+    display: none; /* oculto el buscador en móvil y el menú hamburguesa lo maneja */
+  }
+}
+
+#label_toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 50px;     /* mismo gap que los íconos del ul */
+  cursor: pointer;
+}
+
+#label_toggle i {
+  color: #ffffff;
+  font-size: 18px;
+}

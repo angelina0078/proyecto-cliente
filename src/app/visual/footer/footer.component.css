@@ -1,16 +1,26 @@
-.u{
-    background-color:#55453D;
-    color:black;
-
+ .u{
+  /* 🔑 ESTILO DE FONDO Y COLOR DE TEXTO PARA EL FOOTER */
+  background-color: #55453D;
+  color: white; /* Cambiado a blanco para mejor contraste en fondo oscuro */
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+  width: 100%;
+  flex-shrink: 0; /* Necesario para Sticky Footer, asegura que no se encoja */
 }
+
+/* Estilos de enlaces para el footer */
 .c {
-    color:black;
+  color: #d1d5db; /* Gris claro para los enlaces, mejor contraste */
+  transition: color 0.15s;
+  text-decoration: none; 
+}
+.c:hover {
+  color: #ffffff; /* Blanco al pasar el ratón */
+  text-decoration: underline; 
 }
 
-footer a {
-    text-decoration: none; /* Saca el subrayado */
-    color: inherit; /* Mantiene el color del texto */
-  }
-  footer a:hover {
-    text-decoration: underline; /* (Opcional) lo subraya solo al pasar el mouse */
-  }
+h5 {
+  color: #fff; /* Asegura que los títulos sean blancos */
+}
+
+/* Nota: Se eliminó un comentario interno para solucionar el error de compilación. */

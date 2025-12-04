@@ -1,10 +1,26 @@
-.contenedor{
-    width: 100%;
-   justify-content: center;
-   margin-left: 40%;
-   margin-top: 5%;
-     
- }
+.contenedor {
+  /* 1. Ocupa el 100% del alto de la ventana para un centrado vertical completo */
+  /* min-height: 100vh; */ 
+  
+  /* Si solo quieres centrar horizontalmente y que el alto sea automático, 
+     simplemente usa width: 100% y los siguientes 3. */
+  width: 100%;
+  
+  /* 2. Activa Flexbox */
+  display: flex;
+  
+  /* 3. Centra los elementos hijos horizontalmente */
+  justify-content: center;
+  
+  /* 4. [Opcional] Si deseas centrar verticalmente, descomenta (y el min-height): */
+  /* align-items: center; */
+
+  /* Elimina el margin-left que estaba forzando una posición */
+  margin-top: 5%; /* Maintain top margin if desired */
+  /* 🔑 Add space under container */
+  margin-bottom: 50px; /* O el valor que prefieras */
+}
+
  .formulario{
   width: 350px;
    height: auto;
@@ -55,5 +71,15 @@
    cursor: pointer;
    font-weight: 800;
    font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
-     "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+      "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
  }
+
+ 
+ .title {
+  text-align: center;
+  font-family: "Lucida Sans", "Lucida Sans Regular", "Lucida Grande",
+    "Lucida Sans Unicode", Geneva, Verdana, sans-serif;
+  margin: 10px 0 30px 0;
+  font-size: 28px;
+  font-weight: 800;
+}

@@ -7,7 +7,7 @@ import { FavoritosComponent } from './navegador/favorito/favorito.component';
 import { PerfilComponent } from './menu/perfil/perfil.component';
 import { QuienessomosComponent } from './pagina/quienessomos/quienessomos.component';
 import { ComprasComponent } from './pagina/compras/compras.component';
-import { DetalleComponent } from './pagina/detalle/detalle.component';
+import { ProductDetailComponent } from './pagina/detalle/detalle.component';
 import { InicioSesionComponent } from './menu/inicio-s/inicio-s.component';
 import { RegistroComponent } from './menu/registro/registro.component';
 
@@ -34,6 +34,6 @@ export const routes: Routes = [
 
     {path: 'registro', component:RegistroComponent},
    
-    { path: 'detalle/:id',component: DetalleComponent}
+    { path: 'detalle/:id',component: ProductDetailComponent}
 
 ];

@@ -1,21 +1,23 @@
 import { Component, AfterViewInit, inject, PLATFORM_ID } from '@angular/core';
-import { RouterLink, RouterModule} from '@angular/router';
+import { RouterLink, RouterModule } from '@angular/router';
 import { isPlatformBrowser } from '@angular/common';
-
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [RouterLink,RouterModule],
+  imports: [RouterLink, RouterModule, FormsModule],
   templateUrl: './navbar.component.html',
   styleUrls: ['./navbar.component.css']
 })
 export class NavbarComponent implements AfterViewInit {
 
   private platformId = inject(PLATFORM_ID);
-  isBrowser = isPlatformBrowser(this.platformId); // Detecta si estamos en el navegador
+  isBrowser = isPlatformBrowser(this.platformId);
 
   menuOpen = false;
+
+  searchText: string = "";
 
   toggleUserMenu() {
     this.menuOpen = !this.menuOpen;
@@ -24,7 +26,6 @@ export class NavbarComponent implements AfterViewInit {
   closeMenu() {
     this.menuOpen = false;
 
-    // SOLO se ejecuta en el navegador
     if (!this.isBrowser) return;
 
     const offcanvasEl = document.getElementById('offcanvas');
@@ -51,7 +52,6 @@ export class NavbarComponent implements AfterViewInit {
   ngAfterViewInit(): void {
     if (!this.isBrowser) return;
 
-    // Cerrar menú cuando se hace clic afuera
     document.addEventListener('click', (event) => {
       const menu = document.querySelector('.user-menu');
       const clickedInside = menu?.contains(event.target as Node);

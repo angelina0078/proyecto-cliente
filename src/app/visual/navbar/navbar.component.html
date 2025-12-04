@@ -1,11 +1,22 @@
 <nav class="navbar navbar-expand-md bg-dark sticky-top border-bottom">
-  <div class="container">
+  <div class="container-fluid">
 
     <!-- LOGO -->
     <div class="loguito">
       <a routerLink="inicio">
         <img src="/assets/logo/logo.PNG">
       </a>
+    </div>
+
+    <!-- BUSCADOR -->
+    <div class="search-container d-none d-md-block">
+      <input 
+        type="text" 
+        placeholder="Buscar..." 
+        class="search-input"
+        [(ngModel)]="searchText"
+      >
+      <i class="fa-solid fa-magnifying-glass search-icon"></i>
     </div>
 
     <!-- BOTÓN HAMBURGUESA -->
@@ -15,7 +26,6 @@
       <span class="navbar-toggler-icon"></span>
     </button>
 
-    
     <!-- OFFCANVAS -->
     <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvas" aria-labelledby="offcanvasLabel">
       <div class="offcanvas-body">
@@ -51,7 +61,7 @@
             </a>
 
             <ul class="dropdown-user" [class.open]="menuOpen">
-              <li><a href="#" routerLink="/inicio-s" (click)="closeMenu()">Iniciar sesión</a></li>
+              <li><a routerLink="/inicio-s" (click)="closeMenu()">Iniciar sesión</a></li>
               <li><a routerLink="registro" (click)="closeMenu()">Registrarse</a></li>
               <hr>
               <li><a routerLink="perfil" (click)="closeMenu()">Mi cuenta</a></li>

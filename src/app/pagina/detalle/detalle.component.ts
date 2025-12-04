@@ -1,30 +1,57 @@
+// product-detail.component.ts (Example of use)
+
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
-import { CommonModule } from '@angular/common';
+import { ReviewService } from '../../servicios/review.service';
+import { Reseña } from '../../model/review.model';
+import { CommonModule } from '@angular/common'; // <-- ¡AÑADIR ESTA IMPORTACIÓN!
 import { Producto } from '../../model/producto.model';
-import { ProductService } from '../../servicios/product.service';
+
 @Component({
-  selector: 'app-detalle',
+
+  selector: 'app-detail',
+  // 1. Declarar como standalone
   standalone: true,
-  imports: [CommonModule],
+  // 2. AÑADIR CommonModule (y otros que necesites) a la propiedad 'imports'
+  imports: [
+    CommonModule,
+    // FormsModule // Añade si usas ngModel en la plantilla
+  ],
   templateUrl: './detalle.component.html',
-  styleUrl: './detalle.component.css'
+  styleUrls: ['./detalle.component.css']
 })
-export class DetalleComponent implements OnInit {
 
-  producto?: Producto;
+export class ProductDetailComponent implements OnInit {
+  productId = 123; // ID del producto actual
+  reviews: Reseña[] = [];
+  nuevaReseña: Reseña = { ID_user: 1, ID_product: this.productId, rating: 5, comment: '', date: '' };
 
-  constructor(
-    private route: ActivatedRoute,
-    private productService: ProductService
-  ) {}
+  producto: Producto | undefined;
+  constructor(private reviewService: ReviewService) { }
 
-  ngOnInit(): void {
-    const id = Number(this.route.snapshot.paramMap.get('id'));
+  ngOnInit() {
+    this.cargarReseñas();
+  }
 
-    this.productService.getProductById(id).subscribe({
-      next: (data:any) => this.producto = data,
-      error: (err:any) => console.error(err)
+  cargarReseñas() {
+    this.reviewService.obtenerReseñasPorProducto(this.productId).subscribe({
+      next: (res) => this.reviews = res,
+      error: (err) => console.error('Error cargando reseñas', err)
+    });
+  }
+
+  enviarReseña() {
+    // Aquí podrías obtener la fecha actual si tu backend no lo hace
+    this.nuevaReseña.date = new Date().toISOString().slice(0, 10);
+
+    this.reviewService.crearReseña(this.nuevaReseña).subscribe({
+      next: () => {
+        alert('Reseña enviada con éxito!');
+        this.cargarReseñas(); // Recargar la lista
+        // Resetea el formulario de la reseña
+        this.nuevaReseña.comment = '';
+        this.nuevaReseña.rating = 5;
+      },
+      error: (err) => console.error('Error al enviar la reseña', err)
     });
   }
 }
