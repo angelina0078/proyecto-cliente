@@ -10,8 +10,7 @@ import { isPlatformBrowser } from '@angular/common';
 export class AuthService {
   
   // URL base del módulo de usuarios en tu backend.
-  private apiUrl = 'http://localhost/api_proyecto/public/users';
-
+  private apiUrl = 'http://localhost/API-a/users'; 
   // Indica si el código corre en navegador (true) o en servidor (false, en SSR).
   private isBrowser: boolean;
 

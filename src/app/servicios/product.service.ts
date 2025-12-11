@@ -10,7 +10,7 @@ import { Producto } from '../model/producto.model';
 export class ProductService {
 
   //URl base del modulo de productos en la API
-  private apiUrl = 'http://localhost/api_proyecto/public/products'
+  private apiUrl = 'http://localhost/proyecto/public/products'
 
 
   constructor(private http:HttpClient){}

@@ -11,26 +11,7 @@ export class CarritoService {
   // 📦 PRODUCTOS LOCALES (tu parte original)
   // ================================================
   private productos: Producto[] = [
-    {
-      id: 1,
-      nombre: 'Impresora HP Deskjet',
-      descripcion: 'Impresora económica de buena calidad.',
-      precio: 999,
-      imagen: 'assets/img/hp.jpg',
-      disponibilidad: true,
-      categoria: 'impresoras',
-      marca: 'HP'
-    },
-    {
-      id: 2,
-      nombre: 'Impresora Epson EcoTank',
-      descripcion: 'Muy buen rendimiento de tinta.',
-      precio: 1200,
-      imagen: 'assets/img/epson.jpg',
-      disponibilidad: true,
-      categoria: 'impresoras',
-      marca: 'Epson'
-    }
+   
   ];
   eliminarDelCarrito: any;
 
