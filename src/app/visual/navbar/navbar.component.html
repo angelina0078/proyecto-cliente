@@ -15,19 +15,19 @@
         placeholder="Buscar..." 
         class="search-input"
         [(ngModel)]="searchText"
+        (input)="onBuscar($event)"
       >
       <i class="fa-solid fa-magnifying-glass search-icon"></i>
     </div>
 
-    <!-- BOTÓN HAMBURGUESA -->
+    <!-- HAMBURGUESA -->
     <button class="navbar-toggler" type="button" 
       data-bs-toggle="offcanvas" data-bs-target="#offcanvas" aria-controls="offcanvas">
-
       <span class="navbar-toggler-icon"></span>
     </button>
 
     <!-- OFFCANVAS -->
-    <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvas" aria-labelledby="offcanvasLabel">
+    <div class="offcanvas offcanvas-end" id="offcanvas">
       <div class="offcanvas-body">
         <ul class="navbar-nav flex-grow-1 justify-content-end">
 
@@ -44,27 +44,22 @@
           </li>
 
           <li class="nav-item">
-            <a class="nav-link" routerLink="favorito" (click)="closeMenu()">
-              <i class="fa-regular fa-bookmark"></i>
-            </a>
-          </li>
-
-          <li class="nav-item">
-            <a class="carrito" routerLink="carrito" (click)="closeMenu()">
+            <a class="nav-link" routerLink="carrito" (click)="closeMenu()">
               <i class="fa fa-shopping-cart"></i>
+              <span class="badge bg-warning">{{ cantidadProductos }}</span>
             </a>
           </li>
 
+          <!-- MENU USUARIO -->
           <li class="nav-item user-menu" (click)="toggleUserMenu()">
             <a class="nav-link">
               <i class="fa-solid fa-user"></i>
             </a>
 
             <ul class="dropdown-user" [class.open]="menuOpen">
-              <li><a routerLink="/inicio-s" (click)="closeMenu()">Iniciar sesión</a></li>
+              <li><a routerLink="/inicio-sesion" (click)="closeMenu()">Iniciar sesión</a></li>
               <li><a routerLink="registro" (click)="closeMenu()">Registrarse</a></li>
               <hr>
-              <li><a routerLink="perfil" (click)="closeMenu()">Mi cuenta</a></li>
             </ul>
           </li>
 
@@ -75,9 +70,32 @@
   </div>
 
   <!-- DARK MODE -->
+  <input id="toggle" type="checkbox" class="d-none" (change)="alternarModoOscuro()">
   <label for="toggle" id="label_toggle">
-    <a class="nav-link"><i class="fa-solid fa-moon"></i></a>
+    <i class="fa-solid" [ngClass]="modoOscuroActivado ? 'fa-sun' : 'fa-moon'"></i>
   </label>
 
-  <input type="checkbox" id="toggle" (click)="cambiarFondo()">
 </nav>
+
+<!-- IF LOGGED IN -->
+<ng-container *ngIf="authService.isLoggedIn(); else sinSesion">
+  <a class="btn" *ngIf="usuario?.rol === 'admin'" routerLink="/admin">
+    Admin
+  </a>
+
+  <span class="user-label me-3">
+    {{ usuario?.nombre }} ({{ usuario?.rol }})
+  </span>
+
+  <button class="btn btn-sm btn-logout" (click)="logout()">
+    Cerrar sesión
+  </button>
+</ng-container>
+
+<!-- SIN SESION -->
+<ng-template #sinSesion>
+  <a routerLink="/iniciosesion" class="btn btn-sm btn-outline-light me-2">
+    Iniciar sesión
+  </a>
+  <a routerLink="/registro" class="btn btn-sm btn-warning">Registrarse</a>
+</ng-template>

@@ -9,7 +9,7 @@ import {Reseña} from '../model/review.model';// Asegúrate de que la ruta sea c
   providedIn: 'root'
 })
 export class ReviewService {
-  private apiUrl = 'http://localhost:4000/api/reviews'; // Ajusta el puerto si es necesario
+  private apiUrl = 'http://localhost/api_proyecto/reviews'; // Ajusta el puerto si es necesario
 
   constructor(private http: HttpClient) { }
 

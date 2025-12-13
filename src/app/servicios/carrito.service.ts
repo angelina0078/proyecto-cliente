@@ -1,117 +1,103 @@
 import { Injectable, Inject, PLATFORM_ID } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
-import { Producto } from '../model/producto.model';
+import { BehaviorSubject, Observable, tap } from 'rxjs';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { isPlatformBrowser } from '@angular/common';
 
 @Injectable({
   providedIn: 'root'
 })
 export class CarritoService {
 
-  // ================================================
-  // 📦 PRODUCTOS LOCALES (tu parte original)
-  // ================================================
-  private productos: Producto[] = [
-   
-  ];
-  eliminarDelCarrito: any;
+  private apiUrl = 'http://localhost/api_proyecto/public/carrito';
 
-  getProductos(): Producto[] {
-    return this.productos;
-  }
-
-  getProductoById(id: number): Producto | undefined {
-    return this.productos.find(p => p.id === id);
-  }
-
-  // ================================================
-  // 🛒 CARRITO CON OBSERVABLE (profesional)
-  // ================================================
-  private carritoSubject = new BehaviorSubject<{ producto: Producto; cantidad: number }[]>([]);
+  private carritoSubject = new BehaviorSubject<any[]>([]);
   carrito$ = this.carritoSubject.asObservable();
 
+  constructor(
+    private http: HttpClient,
+    @Inject(PLATFORM_ID) private platformId: Object
+  ) {}
 
-  constructor() { }
+  // 🔐 Headers seguros para SSR
+  private getHeaders() {
+    let token = '';
 
-
-  // ================================================
-  // ➕ AGREGAR AL CARRITO
-  // ================================================
-  agregarAlCarrito(producto: Producto) {
-
-    const carrito = this.carritoSubject.getValue();
-    const encontrado = carrito.find(p => p.producto.id === producto.id);
-
-    if (encontrado) {
-      encontrado.cantidad++;
-      this.carritoSubject.next([...carrito]);
-    } else {
-      this.carritoSubject.next([...carrito, { producto, cantidad: 1 }]);
+    if (isPlatformBrowser(this.platformId)) {
+      token = localStorage.getItem('token') ?? '';
     }
 
-    this.dispararAnimacionCarrito(); // 🔥 Animación suave
+    return {
+      headers: new HttpHeaders({
+        'Content-Type': 'application/json',
+        Authorization: token ? `Bearer ${token}` : ''
+      })
+    };
   }
 
-  // ================================================
-  // 🗑 ELIMINAR PRODUCTO
-  // ================================================
-  eliminarProducto(productoId: number) {
-    const carrito = this.carritoSubject
-      .getValue()
-      .filter(item => item.producto.id !== productoId);
-
-    this.carritoSubject.next(carrito);
-    this.dispararAnimacionCarrito(); // ✨ animación suave al eliminar
+  // 📦 Obtener carrito
+  obtenerCarrito(): Observable<any[]> {
+    return this.http.get<any[]>(this.apiUrl, this.getHeaders());
   }
 
-  // ================================================
-  // 🧹 VACIAR CARRITO
-  // ================================================
-  vaciarCarrito() {
-    this.carritoSubject.next([]);
-    this.dispararAnimacionCarrito();
+  // 🔄 Cargar carrito y sincronizar estado
+  cargarCarrito(): Observable<any[]> {
+    return this.obtenerCarrito().pipe(
+      tap({
+        next: items => this.carritoSubject.next(items),
+        error: () => this.carritoSubject.next([])
+      })
+    );
   }
 
-  // ================================================
-  // 🔼 ACTUALIZAR CANTIDAD
-  // ================================================
-  actualizarCantidad(id: number, cantidad: number) {
-    const carrito = this.carritoSubject.getValue().map(item => {
-      if (item.producto.id === id) {
-        return { ...item, cantidad };
-      }
-      return item;
-    });
-
-    this.carritoSubject.next(carrito);
+  // ➕ Agregar producto
+  agregarAlCarrito(producto: any): Observable<any> {
+    return this.http.post<any>(
+      `${this.apiUrl}/agregar`,
+      {
+        id_producto: producto.id,
+        cantidad: 1,
+        precio_unitario: producto.precio
+      },
+      this.getHeaders()
+    ).pipe(
+      tap(r => {
+        if (r?.carrito) this.carritoSubject.next(r.carrito);
+      })
+    );
   }
 
-  // ================================================
-  // 💰 TOTAL
-  // ================================================
-  obtenerTotal(): number {
-    return this.carritoSubject.getValue()
-      .reduce((t, item) => t + item.producto.precio * item.cantidad, 0);
+  // ✏️ ACTUALIZAR CANTIDAD (ESTE ERA EL QUE FALTABA)
+  actualizarCantidad(idDetalleCarrito: number, cantidad: number): Observable<any> {
+    return this.http.put<any>(
+      `${this.apiUrl}/actualizar/${idDetalleCarrito}`,
+      { cantidad },
+      this.getHeaders()
+    ).pipe(
+      tap(r => {
+        if (r?.carrito) this.carritoSubject.next(r.carrito);
+      })
+    );
   }
 
-  // ======================================================
-// 📌 MÉTODOS NECESARIOS PARA QUE TU CÓDIGO NO DÉ ERRORES
-// ======================================================
+  // ❌ Eliminar producto
+  eliminarProducto(idDetalleCarrito: number): Observable<any> {
+    return this.http.delete<any>(
+      `${this.apiUrl}/eliminar/${idDetalleCarrito}`,
+      this.getHeaders()
+    ).pipe(
+      tap(r => {
+        if (r?.carrito) this.carritoSubject.next(r.carrito);
+      })
+    );
+  }
 
-// 👉 devuelve los productos del carrito (los que se muestran en compras)
-obtenerProductos() {
-  return this.carritoSubject.getValue();
-}
-// 👉 COMPATIBILIDAD: tu proyecto usa este nombre mal escrito
-agregarAlcarrito(producto: Producto) {
-  this.agregarAlCarrito(producto);
-}
-
-
-  // ================================================
-  // ✨ ANIMACIÓN SUAVE GLOBAL
-  // ================================================
-  dispararAnimacionCarrito() {
-    const event = new CustomEvent('carrito-animacion');
-    window.dispatchEvent(event);
+  // 🧹 Vaciar carrito
+  vaciarCarrito(): Observable<any> {
+    return this.http.delete<any>(
+      `${this.apiUrl}/vaciar`,
+      this.getHeaders()
+    ).pipe(
+      tap(() => this.carritoSubject.next([]))
+    );
   }
 }

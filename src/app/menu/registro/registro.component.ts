@@ -1,54 +1,61 @@
-import { Component, inject } from '@angular/core'; // We add inject
+import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router, RouterLink } from '@angular/router';
-import { AuthService } from '../../servicios/auth.service'; // Asegúrate que la ruta sea correcta
+import { Router } from '@angular/router';
+import { AuthService } from '../../servicios/auth.service';
 
 @Component({
   selector: 'app-registro',
   standalone: true,
-  imports: [CommonModule, FormsModule], // NO necesitamos HttpClientModule aquí
+  imports: [CommonModule, FormsModule],
   templateUrl: './registro.component.html',
-  styleUrl: './registro.component.css'
+  styleUrls: ['./registro.component.css']
 })
 export class RegistroComponent {
 
-  // Datos del formulario
+
+  // Objeto que contiene los datos del nuevo usuario.
+  // Se enlaza al formulario mediante ngModel en la plantilla.
   nuevoUsuario = {
-    Nombre: '',
-    Email: '',
-    Password: ''
+    nombre: '',
+    email: '',
+    password: ''
   };
 
+  // Texto para mostrar mensajes de error en pantalla.
   error: string = '';
 
-  // Inyectamos los servicios necesarios
-  private authService = inject(AuthService);
-  private router = inject(Router);
+  // Se inyecta el servicio de autenticación para poder registrar usuarios
+  // y el Router para redirigir al terminar el registro.
+  constructor(private authService: AuthService, private router: Router) {}
 
-  // Función que se activa al dar click en "Crear cuenta"
+  // Método disparado al enviar el formulario.
   registrar(): void {
-    // AGREGA ESTA LÍNEA AL PRINCIPIO:
-    alert('¡El botón funciona! Intentando registrar...'); 
-    
-    console.log('Datos del formulario:', this.nuevoUsuario);
-  
-    if (!this.nuevoUsuario.Nombre || !this.nuevoUsuario.Email || !this.nuevoUsuario.Password) {
-      alert('Faltan datos. Revisa el formulario.'); // CAMBIAMOS esto para que sea visible
+
+    // Validación inicial: ningún campo puede estar vacío.
+    if (!this.nuevoUsuario.nombre || !this.nuevoUsuario.email || !this.nuevoUsuario.password) {
+      this.error = 'Todos los campos son obligatorios.';
       return;
     }
-  
-    // Llamada al Servicio
+
+    // Llamada al backend a través del servicio de autenticación.
     this.authService.register(this.nuevoUsuario).subscribe({
-      next: (respuesta) => {
-        console.log('Registro exitoso:', respuesta);
-        alert('¡Usuario creado con éxito!');
-        this.router.navigate(['/inicio-s']); // Redirigir al login
+
+      // Si el registro es exitoso:
+      next: () => {
+        // Alerta rápida; puede reemplazarse por un toast más elegante.
+        alert('Registro exitoso. Ahora puede iniciar sesión.');
+
+        // Redirige al usuario a la pantalla de login.
+        this.router.navigate(['/inicio-sesion']);
       },
+
+      // Si ocurre un error en el backend o en la red:
       error: (err) => {
-        console.error('Error al registrar:', err);
-        // Mostramos un mensaje amigable si falla
-        this.error = 'Error al conectar con el servidor. Revisa que el backend esté prendido.';
+        console.error('Error en el registro', err);
+
+        // Mensaje para mostrar en la interfaz.
+        this.error = 'Error al registrar el usuario.';
       }
     });
   }

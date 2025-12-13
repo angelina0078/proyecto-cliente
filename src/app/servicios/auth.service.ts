@@ -1,16 +1,16 @@
-import { HttpClient } from '@angular/common/http';
 import { Injectable, Inject, PLATFORM_ID, EventEmitter } from '@angular/core';
-import { Observable, ObservableInput, tap } from 'rxjs';
+import { HttpClient } from '@angular/common/http';
 import { isPlatformBrowser } from '@angular/common';
-
+import { Observable, tap } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
-  
+
   // URL base del módulo de usuarios en tu backend.
-  private apiUrl = 'http://localhost/API-a/users'; 
+  private apiUrl = 'http://localhost/api_proyecto/public/users';
+
   // Indica si el código corre en navegador (true) o en servidor (false, en SSR).
   private isBrowser: boolean;
 
@@ -31,7 +31,7 @@ export class AuthService {
   // ---------------------------------------------------------
   // LOGIN
   // ---------------------------------------------------------
-  login(credentials: { Email: string; Password: string }): Observable<any> {
+  login(credentials: { email: string; password: string }): Observable<any> {
 
     // Envía las credenciales al backend.
     return this.http.post(`${this.apiUrl}/login`, credentials).pipe(
@@ -59,7 +59,7 @@ export class AuthService {
   // ---------------------------------------------------------
   // REGISTER
   // ---------------------------------------------------------
-  register(usuario: { Nombre: string; Email: string; Password: string; Rol?: string }): Observable<any> {
+  register(usuario: { nombre: string; email: string; password: string; rol?: string }): Observable<any> {
     // Envía datos del nuevo usuario al backend.
     return this.http.post(`${this.apiUrl}/register`, usuario);
   }

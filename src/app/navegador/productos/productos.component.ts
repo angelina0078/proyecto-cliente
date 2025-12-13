@@ -2,7 +2,9 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
-import { HttpClient } from '@angular/common/http';
+import { ProductService } from '../../servicios/product.service';
+import { CarritoService } from '../../servicios/carrito.service';
+import { Producto } from '../../model/producto.model';
 
 @Component({
   selector: 'app-productos',
@@ -13,55 +15,37 @@ import { HttpClient } from '@angular/common/http';
 })
 export class ProductosComponent implements OnInit {
 
-  productos: any[] = [];
-  productosFiltrados: any[] = [];
+  productos: Producto[] = [];
+  cargando = true;
+  error = '';
 
-  searchText: string = '';
-  categoriaSeleccionada: string = '';
-  ordenSeleccionado: string = '';
-
-  categorias: string[] = [];
-
-  
-  constructor(private http: HttpClient) {}
+  constructor(
+    private productService: ProductService,
+    private carritoService: CarritoService
+  ) {}
 
   ngOnInit(): void {
     this.cargarProductos();
   }
 
-  cargarProductos() {
-    this.http.get<any[]>('http://localhost:3000/productos').subscribe({
-      next: data => {
-        this.productos = data;
-        this.productosFiltrados = data;
+  cargarProductos(): void {
+    this.productService.obtenerProductos().subscribe({
+      next: (res: Producto[]) => {
+        this.productos = res;
+        this.cargando = false;
       },
-      error: err => console.error('Error cargando productos:', err)
+      error: (err: any) => {
+        console.error('Error al cargar productos:', err);
+        this.error = 'No se pudieron cargar los productos.';
+        this.cargando = false;
+      }
     });
   }
 
-  filtrar() {
-    let filtrados = [...this.productos];
-
-    if (this.searchText.trim()) {
-      const texto = this.searchText.toLowerCase();
-      filtrados = filtrados.filter(p =>
-        p.nombre.toLowerCase().includes(texto) ||
-        p.descripcion.toLowerCase().includes(texto)
-      );
-    }
-
-    if (this.categoriaSeleccionada) {
-      filtrados = filtrados.filter(p => p.categoria === this.categoriaSeleccionada);
-    }
-
-    if (this.ordenSeleccionado === 'precio-asc') {
-      filtrados = filtrados.sort((a, b) => a.precio - b.precio);
-    }
-
-    if (this.ordenSeleccionado === 'precio-desc') {
-      filtrados = filtrados.sort((a, b) => b.precio - a.precio);
-    }
-
-    this.productosFiltrados = filtrados;
+  agregarAlCarrito(producto: Producto): void {
+    this.carritoService.agregarAlCarrito(producto).subscribe({
+      next: () => console.log('Producto agregado'),
+      error: (err: any) => console.error(err)
+    });
   }
 }

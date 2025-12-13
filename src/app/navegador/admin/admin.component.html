@@ -1,0 +1,107 @@
+<div class="admin-container">
+
+  <h2>Panel de Administración</h2>
+
+  <form [formGroup]="formulario" (ngSubmit)="guardar()" class="form-card">
+
+    <div class="fila">
+
+      <div class="campo">
+        <label>Nombre</label>
+        <input formControlName="nombre" class="input" />
+      </div>
+
+      <div class="campo">
+        <label>Precio</label>
+        <input formControlName="precio" type="number" class="input" />
+      </div>
+
+      <div class="campo">
+        <label>Cantidad</label>
+        <input formControlName="cantidad" type="number" class="input" />
+      </div>
+
+    </div>
+
+    <div class="campo">
+      <label>Descripción</label>
+      <textarea formControlName="descripcion" rows="3" class="input"></textarea>
+    </div>
+
+    <div class="campo">
+      <label>Categoría</label>
+      <input formControlName="categoria" class="input" />
+    </div>
+
+    <div class="campo">
+      <label>Marca</label>
+      <input formControlName="marca" class="input" />
+    </div>
+
+    <div class="campo">
+      <label>Disponible</label>
+      <select formControlName="disponibilidad" class="input">
+        <option [value]="true">Disponible</option>
+        <option [value]="false">No disponible</option>
+      </select>
+    </div>
+
+    <div class="campo">
+      <label>Imagen</label>
+      <input type="file" (change)="onFileChange($event)" class="input" />
+    </div>
+
+    <div class="preview" *ngIf="imagenPrevia">
+      <img [src]="imagenPrevia" />
+    </div>
+
+    <div class="acciones">
+      <button class="btn" type="submit">
+        {{ editando ? 'Actualizar' : 'Crear' }}
+      </button>
+
+      <button class="btn" type="button" (click)="reset()">
+        Limpiar
+      </button>
+    </div>
+
+  </form>
+
+  <h3>Productos existentes</h3>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Imagen</th>
+        <th>Nombre</th>
+        <th>Precio</th>
+        <th>Cantidad</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let p of productos">
+        <td>{{ p.id }}</td>
+
+        <td>
+          <img *ngIf="p.imagen" 
+               [src]="'http://localhost/products/' + p.imagen"
+               class="thumb" />
+        </td>
+
+        <td>{{ p.nombre }}</td>
+        <td>$ {{ p.precio }}</td>
+        <td>{{ p.cantidad }}</td>
+
+        <td>
+          <button class="btn" (click)="editar(p)">Editar</button>
+          <button class="btn" (click)="eliminar(p.id)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+
+  </table>
+
+</div>
