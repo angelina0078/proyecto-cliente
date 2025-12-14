@@ -1,19 +1,18 @@
 import { Component, OnInit } from '@angular/core';
-import { Producto } from '../../model/producto.model';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-import { CarritoService } from '../../servicios/carrito.service';
 import { Router } from '@angular/router';
+import { CarritoService } from '../../servicios/carrito.service';
 
 @Component({
   selector: 'app-carrito',
-  imports: [CommonModule, FormsModule],
+  standalone: true,
+  imports: [CommonModule],
   templateUrl: './carrito.component.html',
   styleUrl: './carrito.component.css'
 })
 export class CarritoComponent implements OnInit {
 
-  productosEnCarrito: { producto: Producto; cantidad: number }[] = [];
+  productosEnCarrito: any[] = [];
   envio: number = 1500;
 
   constructor(
@@ -22,41 +21,50 @@ export class CarritoComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.carritoService.carrito$.subscribe((producto) => {
-      this.productosEnCarrito = producto;
+    this.carritoService.carrito$.subscribe(data => {
+      console.log('🛒 CARRITO REAL:', data);
+      this.productosEnCarrito = data;
     });
+
+    // 🔑 CARGA INICIAL
+    this.carritoService.cargarCarrito().subscribe();
   }
 
-  agregarCantidad(index: number) {
-    this.productosEnCarrito[index].cantidad++;
+  agregarCantidad(item: any) {
+    const nuevaCantidad = item.cantidad + 1;
+
     this.carritoService.actualizarCantidad(
-      this.productosEnCarrito[index].producto.id,
-      this.productosEnCarrito[index].cantidad
-    );
+      item.id_detalle_carrito,
+      nuevaCantidad
+    ).subscribe();
   }
 
-  quitarCantidad(index: number) {
-    if (this.productosEnCarrito[index].cantidad > 1) {
-      this.productosEnCarrito[index].cantidad--;
+  quitarCantidad(item: any) {
+    if (item.cantidad > 1) {
+      const nuevaCantidad = item.cantidad - 1;
+
       this.carritoService.actualizarCantidad(
-        this.productosEnCarrito[index].producto.id,
-        this.productosEnCarrito[index].cantidad
-      );
+        item.id_detalle_carrito,
+        nuevaCantidad
+      ).subscribe();
     }
   }
 
-  eliminarProducto(productoId: number) {
-    this.carritoService.eliminarProducto(productoId);
+  eliminarProducto(item: any) {
+    this.carritoService
+      .eliminarProducto(item.id_detalle_carrito)
+      .subscribe();
   }
 
   vaciarCarrito() {
-    this.carritoService.vaciarCarrito();
+    this.carritoService.vaciarCarrito().subscribe();
   }
 
   calcularSubtotal(): number {
-    return this.productosEnCarrito.reduce((total, item) => {
-      return total + item.producto.precio * item.cantidad;
-    }, 0);
+    return this.productosEnCarrito.reduce(
+      (total, item) => total + Number(item.subtotal),
+      0
+    );
   }
 
   calcularTotalConEnvio(): number {
@@ -64,6 +72,6 @@ export class CarritoComponent implements OnInit {
   }
 
   irAFormulario() {
-    this.router.navigate(['/compras']);
+    this.router.navigate(['/pago']);
   }
 }

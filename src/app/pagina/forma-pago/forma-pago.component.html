@@ -1,0 +1,46 @@
+<div class="pago-container">
+    <h2>Tarjeta de crédito o débito</h2>
+  
+    <div class="tarjetas">
+      <img src="public/assets/visa.png" alt="Visa">
+      <img src="assets/mastercard.png" alt="Mastercard">
+      <img src="assets/naranja.png" alt="Naranja">
+      <img src="assets/mercadopago.png" alt="Mercado Pago">
+    </div>
+  
+    <form (ngSubmit)="finalizarCompra()" #formPago="ngForm">
+  
+      <label>Número de tarjeta *</label>
+      <input type="text" required maxlength="19" [(ngModel)]="tarjeta.numero" name="numero" placeholder="4532 7412 3456 7890"/>
+  
+      <div class="fila">
+        <div>
+          <label>Vencimiento *</label>
+          <input type="text" required [(ngModel)]="tarjeta.vencimiento" name="vencimiento" placeholder="MM/AA"/>
+        </div>
+        <div>
+          <label>Código de seguridad *</label>
+          <input type="password" required maxlength="4" [(ngModel)]="tarjeta.codigo" name="codigo" placeholder="123"/>
+        </div>
+      </div>
+  
+      <label>Nombre del titular *</label>
+      <input type="text" required [(ngModel)]="tarjeta.nombre" name="nombre" placeholder="Pepito Gonzales"/>
+  
+      <label>Documento del titular *</label>
+      <input type="text" required [(ngModel)]="tarjeta.documento" name="documento" placeholder="12345678"/>
+  
+      <label>Dirección *</label>
+      <input type="text" required [(ngModel)]="datos.direccion" name="direccion" placeholder="Calle 123"/>
+  
+      <label>Teléfono *</label>
+      <input type="text" required [(ngModel)]="datos.telefono" name="telefono" placeholder="01112345678"/>
+  
+      <button type="submit" [disabled]="cargando">
+        {{ cargando ? 'Procesando...' : 'Finalizar Compra' }}
+      </button>
+    </form>
+  
+    <p *ngIf="mensaje">{{ mensaje }}</p>
+  </div>
+  

@@ -1,0 +1,64 @@
+.pago-container {
+    max-width: 600px;
+    margin: 40px auto;
+    background-color: #ffb481;
+    padding: 30px;
+    border-radius: 25px;
+  }
+  
+  h2 {
+    margin-bottom: 20px;
+  }
+  
+  .tarjetas {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+  }
+  
+  .tarjetas img {
+    height: 30px;
+  }
+  
+  label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+  }
+  
+  input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 20px;
+    border: none;
+    margin-top: 5px;
+    font-size: 14px;
+  }
+  
+  .fila {
+    display: flex;
+    gap: 15px;
+  }
+  
+  .fila div {
+    flex: 1;
+  }
+  
+  button {
+    margin-top: 25px;
+    width: 180px;
+    float: right;
+    padding: 12px;
+    background-color: #e16a17;
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  
+  button:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+  }
+  
